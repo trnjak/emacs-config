@@ -422,3 +422,13 @@ After installing, the first run of Emacs will take a bit longer, as it has to in
   (:map markdown-mode-map
         ("C-c C-e" . markdown-do)))
 #+END_SRC
+
+** jupyter notebooks
+#+BEGIN_SRC emacs-lisp
+(use-package ein
+  :ensure t
+  :defer t
+  :custom
+  (ein:jupyter-server-use-subcommand "server")
+  (ein:output-area-inlined-images (display-graphic-p)))
+#+END_SRC
