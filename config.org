@@ -43,7 +43,7 @@ After installing, the first run of Emacs will take a bit longer, as it has to in
   (global-set-key (kbd "<mouse-5>") #'scroll-up-line))
 #+END_SRC
 
-** Modern indentation and editing defaults
+** Indentation and editing defaults
 #+BEGIN_SRC emacs-lisp
 (setq-default indent-tabs-mode nil
               tab-width 4
@@ -64,7 +64,8 @@ After installing, the first run of Emacs will take a bit longer, as it has to in
 
 ** Show line numbers
 #+BEGIN_SRC emacs-lisp
-(add-hook 'prog-mode-hook #'display-line-numbers-mode)
+(add-hook 'prog-mode-hook 'display-line-numbers-mode)
+(add-hook 'text-mode-hook 'display-line-numbers-mode)
 #+END_SRC
 
 ** Show parent parentheses
