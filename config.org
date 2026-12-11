@@ -215,34 +215,16 @@ After installing, the first run of Emacs will take a bit longer, as it has to in
          ("C-c r" . consult-ripgrep)))
 #+END_SRC
 
-** modeline & icons
+** spaceline & powerline
 #+BEGIN_SRC emacs-lisp
-(use-package doom-modeline
+(use-package spaceline
+  :ensure t)
+    
+(use-package powerline
   :ensure t
-  :init (doom-modeline-mode 1)
-  :custom
-  (doom-modeline-height 14)
-  (doom-modeline-bar-width 4)
-  (doom-modeline-icon (display-graphic-p))
-  (doom-modeline-major-mode-icon t)
-  (doom-modeline-buffer-file-name-style 'truncate-upto-project))
-
-(use-package nerd-icons-completion
-  :ensure t
-  :after marginalia
   :config
-  (nerd-icons-completion-mode)
-  (add-hook 'marginalia-mode-hook #'nerd-icons-completion-marginalia-setup))
-
-(use-package nerd-icons-corfu
-  :ensure t
-  :after corfu
-  :config
-  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
-
-(use-package nerd-icons-dired
-  :ensure t
-  :hook (dired-mode . nerd-icons-dired-mode))
+  (spaceline-spacemacs-theme)
+  (powerline-reset))
 #+END_SRC
 
 ** dashboard
