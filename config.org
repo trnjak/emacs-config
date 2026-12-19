@@ -232,7 +232,6 @@ After installing, the first run of Emacs will take a bit longer, as it has to in
 (use-package dashboard
   :ensure t
   :custom
-  (dashboard-banner-logo-title "✿ †Δ† ✿")
   (dashboard-image-banner-max-height 380)
   (dashboard-center-content t)
   (dashboard-vertically-center-content t)
@@ -244,25 +243,6 @@ After installing, the first run of Emacs will take a bit longer, as it has to in
   (dashboard-set-footer nil)
   (dashboard-show-shortcuts t)
   (dashboard-items '((recents   . 5)))
-  (dashboard-navigator-buttons
-   (list
-    (list
-     (list "✿" "Config" "Open config.org"
-           (lambda (&rest _)
-             (find-file (expand-file-name "config.org" user-emacs-directory))))
-     (list "✦" "Packages" "Manage packages"
-           (lambda (&rest _)
-             (list-packages)))
-     (list "❀" "Scratch" "Open scratch buffer"
-           (lambda (&rest _)
-             (switch-to-buffer (get-buffer-create "*scratch*"))))
-     (list "✧" "GitHub" "Open config repository"
-           (lambda (&rest _)
-             (browse-url "https://github.com/trnjak/emacs-config"))))))
-  :custom-face
-  (dashboard-banner-logo-title ((t (:foreground "#FE8CF4" :weight bold :height 1.3))))
-  (dashboard-navigator ((t (:foreground "#A6E22E" :weight semi-bold))))
-  (dashboard-heading ((t (:foreground "#E6DB74" :weight bold))))
   :config
   (let ((banner-img (expand-file-name "dash.jpg" user-emacs-directory)))
     (setq dashboard-startup-banner
